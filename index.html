@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LOCK BY ANDISRY</title>
 <style>
+  html{background:#fff}
   body{font-family:Arial;text-align:center;background:#fff;padding:30px}
   .logo{display:block;object-fit:cover;width:180px;height:180px;background:#000;color:#fff;border-radius:50%;
         margin:auto;
@@ -123,6 +124,13 @@ function keluar(){
   if(navigator.vibrate) navigator.vibrate(200);
 }
 
+// layar penuh saat pertama disentuh (browser mewajibkan sentuhan dulu)
+document.addEventListener("click", function(){
+  let el = document.documentElement;
+  if(!document.fullscreenElement && el.requestFullscreen){
+    el.requestFullscreen({navigationUI:"hide"}).catch(function(){});
+  }
+});
 </script>
 
 </body>
